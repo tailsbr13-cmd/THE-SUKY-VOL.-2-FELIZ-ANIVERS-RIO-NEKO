@@ -16,10 +16,12 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - name: Numero da versao
-        run: sed -i "s/versionCode: .*/versionCode: ${{ github.run_number }}/;s/versionName: .*/versionName: 2.0.${{ github.run_number }}/" apk/apktool.yml
+        run: |
+          sed -i "s/versionCode: .*/versionCode: ${{ github.run_number }}/;s/versionName: .*/versionName: 2.0.${{ github.run_number }}/" apk/apktool.yml
       - name: Gerar APK
         run: ./gerar_apk.sh
       - name: Publicar para download
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v2.0.${{ github.run_number }}" TheSuky-Vol2.apk --target "${{ github.sha }}" --title "The Suky (Vol. 2) - teste ${{ github.run_number }}" --notes "Baixe TheSuky-Vol2.apk e abra no Android."
+        run: |
+          gh release create "v2.0.${{ github.run_number }}" TheSuky-Vol2.apk --target "${{ github.sha }}" --title "The Suky (Vol. 2) - teste ${{ github.run_number }}" --notes "Baixe TheSuky-Vol2.apk e abra no Android."
