@@ -1,0 +1,10 @@
+node_modules/
+tools/
+web/
+apk/assets/
+apk/build/
+saida/
+*.apk
+*.jks
+.gradle/
+build/

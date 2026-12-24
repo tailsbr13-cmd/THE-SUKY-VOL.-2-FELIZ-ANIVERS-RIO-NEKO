@@ -1,0 +1,8 @@
+plugins { id "com.android.application" }
+android {
+    namespace "com.jaden.suky"
+    compileSdk 34
+    defaultConfig { applicationId "com.jaden.suky"; minSdk 24; targetSdk 34; versionCode 1; versionName "2.0.0" }
+    // os arquivos do jogo vêm da pasta web/ (rode "python3 build.py" antes)
+    sourceSets { main { assets.srcDirs = ["../../web"]; res.srcDirs = ["../../apk/res"] } }
+}
