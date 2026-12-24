@@ -10,5 +10,8 @@ versionInfo:
   versionCode: 1
   versionName: 2.0.0
 doNotCompress:
+- resources.arsc
+- arsc
+- png
 - mp3
 - wav

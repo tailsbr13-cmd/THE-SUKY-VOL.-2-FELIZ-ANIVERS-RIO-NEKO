@@ -20,6 +20,22 @@ jobs:
           sed -i "s/versionCode: .*/versionCode: ${{ github.run_number }}/;s/versionName: .*/versionName: 2.0.${{ github.run_number }}/" apk/apktool.yml
       - name: Gerar APK
         run: ./gerar_apk.sh
+      - name: Liberar aceleracao do emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Instalar e abrir em um Android 14 emulado
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash .github/teste.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: teste, path: teste/, if-no-files-found: ignore }
       - name: Publicar para download
         env:
           GH_TOKEN: ${{ github.token }}
