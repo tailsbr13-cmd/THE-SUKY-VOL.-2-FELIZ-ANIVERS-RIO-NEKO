@@ -4,8 +4,8 @@ export const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),$=q=>document.querySelect
 export const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ez=k=>k*k*(3-2*k),mix=(a,b,k)=>a+(b-a)*k,ang=(a,b)=>{let d=(b-a)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;return d};
 const PAD={v:1,cap:0,fim:false,final:null,explorar:false,trajes:['suky'],traje:'suky',segredos:[],fotos:[],momentos:[],vistos:{},cfg:{geral:.9,musica:.7,efeitos:.9,sens:1,quali:'auto',botoes:1,inverter:false,segurar:false,vibrar:true}};
 export const save=(()=>{let d={};try{d=JSON.parse(localStorage.getItem('suky2')||'{}')}catch(e){}return {...PAD,...d,cfg:{...PAD.cfg,...(d.cfg||{})}}})();
-// versões antigas guardavam uma foto da cena que foi removida
-if(save.vistos.m_abraco){save.momentos.pop();delete save.vistos.m_abraco;try{localStorage.setItem('suky2',JSON.stringify(save))}catch(e){}}
+// versões de teste guardavam uma foto de cenas que foram removidas
+for(const k of['m_abraco','m_soquinho'])if(save.vistos[k]){save.momentos.pop();delete save.vistos[k];try{localStorage.setItem('suky2',JSON.stringify(save))}catch(e){}}
 export function grava(){for(;;){try{localStorage.setItem('suky2',JSON.stringify(save));return true}catch(e){if(save.momentos.length>3)save.momentos.shift();else if(save.fotos.length>3)save.fotos.shift();else return false}}}
 export const G={modo:'boot',t:0,cam:null,scene:null,A:{},tremor:0,vel:0,lento:0,esc:1,dano:0,pular:false,pausado:false,fila:[],tick:null,cenaCam:null};
 const Q={baixa:{pr:.62,sh:0,pos:false,far:260},media:{pr:.85,sh:1024,pos:true,far:360},alta:{pr:1.25,sh:2048,pos:true,far:470}};
