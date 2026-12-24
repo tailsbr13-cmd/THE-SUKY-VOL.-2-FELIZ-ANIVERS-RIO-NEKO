@@ -42,3 +42,4 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button
 @media(orientation:portrait){.mn{max-width:88vw;top:62%}.op{width:78vw}.pol{width:70vw}:root{--b:.86}.rol>div{left:6%;right:6%;top:100%}.tj{top:auto;height:44vh;width:92vw}}
 @media(prefers-reduced-motion:reduce){.pn{animation:none}}
 .dec{justify-content:space-between;padding:7vh 0 8vh}
+.fimt{align-content:start;padding-top:5vh}.fimt h1{font-size:clamp(26px,5.6vw,72px)}.fimt p{max-width:none;text-shadow:0 2px 6px #000b}.fimt .op{position:absolute;right:calc(3vw + var(--sr));bottom:5vh;width:auto;padding-inline:34px}
